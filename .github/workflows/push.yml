@@ -77,7 +77,11 @@ jobs:
             TF_VAR_traefik_env: ${{ secrets.TF_VAR_TRAEFIK_ENV }}
             TF_VAR_homelabv2_secret: ${{ secrets.TF_VAR_HOMELABV2_SECRET }}    
             TF_VAR_share_password: ${{ secrets.TF_VAR_share_password }}
-            TF_VAR_cifs_password: ${{ secrets.TF_VAR_cifs_password }}                
+            TF_VAR_cifs_password: ${{ secrets.TF_VAR_cifs_password }}
+            TF_VAR_immich_password: ${{ secrets.TF_VAR_immich_password }}
+            TF_VAR_pbs_fingerprint: ${{ secrets.TF_VAR_PBS_FINGERPRINT }}
+            TF_VAR_pbs_token: ${{ secrets.TF_VAR_PBS_TOKEN }}
+            TF_VAR_pbs_tokenid: ${{ secrets.TF_VAR_PBS_TOKENID }}
           run: terraform plan -input=false -no-color -out=tfplan && terraform show -no-color tfplan
     
         - name: Reformat Plan
@@ -102,7 +106,11 @@ jobs:
             TF_VAR_traefik_env: ${{ secrets.TF_VAR_TRAEFIK_ENV }}
             TF_VAR_homelabv2_secret: ${{ secrets.TF_VAR_HOMELABV2_SECRET }}    
             TF_VAR_share_password: ${{ secrets.TF_VAR_share_password }}
-            TF_VAR_cifs_password: ${{ secrets.TF_VAR_cifs_password }}       
+            TF_VAR_cifs_password: ${{ secrets.TF_VAR_cifs_password }}
+            TF_VAR_immich_password: ${{ secrets.TF_VAR_immich_password }}
+            TF_VAR_pbs_fingerprint: ${{ secrets.TF_VAR_PBS_FINGERPRINT }}
+            TF_VAR_pbs_token: ${{ secrets.TF_VAR_PBS_TOKEN }}
+            TF_VAR_pbs_tokenid: ${{ secrets.TF_VAR_PBS_TOKENID }}       
           run: terraform apply -auto-approve -input=false -no-color tfplan
 
 
