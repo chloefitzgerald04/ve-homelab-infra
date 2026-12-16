@@ -57,24 +57,34 @@ module "proxmox_vm_flatcar" {
   flatcar_vms      = var.flatcar_vms
   default_flatcar  = var.default_flatcar
   traefik_env      = var.traefik_env
-  zabbix_env       = var.zabbix_env
+  monitoring_env       = var.monitoring_env
   homelabv2_secret = var.homelabv2_secret
   share_password   = var.share_password
   template_id      = module.proxmox_template.out_template_id
 }
-module "high-availability" {
-  depends_on  = [module.proxmox_vm_flatcar, module.proxmox_vm]
-  source      = "./modules/high-availability"
-  flatcar_vms = module.proxmox_vm_flatcar.flatcar_vms
-  iso_vms     = module.proxmox_vm.iso_vms
-}
+# module "high-availability" {
+#   depends_on  = [module.proxmox_vm_flatcar, module.proxmox_vm]
+#   source      = "./modules/high-availability"
+#   flatcar_vms = module.proxmox_vm_flatcar.flatcar_vms
+#   iso_vms     = module.proxmox_vm.iso_vms
+# }
 
-module "ansible" {
-  source           = "./modules/ansible"
-  depends_on       = [module.proxmox_vm, module.proxmox_vm_flatcar]
-  bpg_ips          = module.proxmox_vm.out_vm_ip
-  iso_vms          = var.iso_vms
-  
-  
+module "backups" {
+  source           = "./modules/backups"
+  pbs_ip           = module.proxmox_vm.out_vm_ip["VE-PBS-01"].ip
+  datastore        = "ve-nas-01-smb" 
+  iso_vms = {
+    for k, v in module.proxmox_vm.iso_vms : k => {
+      vm_id     = v.vm_id
+      node_name = v.node_name
+    }
+    if k != "VE-PBS-01"  # exclude PBS itself from backup jobs
   }
 
+  flatcar_vms = {
+    for k, v in module.proxmox_vm_flatcar.flatcar_vms : k => {
+      vmid        = v.vmid
+      target_node = v.target_node
+    }
+  }
+}

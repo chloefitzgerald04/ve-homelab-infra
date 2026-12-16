@@ -25,7 +25,7 @@ variable "traefik_env" {
   default = ""
 }
 
-variable "zabbix_env" {
+variable "monitoring_env" {
   sensitive  = true
   default = ""
 }
