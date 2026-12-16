@@ -5,6 +5,13 @@ variable "share_password" {
   default     = ""
 }
 
+variable "immich_password"{
+  description = "password for immich database used in ignition config for media"
+  type        = string
+  sensitive   = true
+  default     = ""
+}
+
 variable "homelabv2_secret" {
   sensitive   = true
   default     = ""
