@@ -21,11 +21,16 @@ jobs:
     steps:
         # Connects runner to network
         - name: Setup WireGuard
+          # run: |
+          #     sudo apt install resolvconf wireguard
+          #     echo "${{ secrets.WG_CONFIG }}" > wg.conf
+          #     sudo chmod 600 wg.conf
+          #     sudo wg-quick up ./wg.conf
           run: |
-              sudo apt install resolvconf wireguard
-              echo "${{ secrets.WG_CONFIG }}" > wg.conf
-              sudo chmod 600 wg.conf
-              sudo wg-quick up ./wg.conf
+            sudo apt-get update
+            sudo apt-get install -y resolvconf wireguard
+            printf '%s\n' "$WG_CONFIG" | sudo sh -c 'umask 077; cat > /etc/wireguard/wg.conf'
+            sudo wg-quick up wg
         # Checkout the repository to the GitHub Actions runner
         - name: Checkout
           uses: actions/checkout@v3
