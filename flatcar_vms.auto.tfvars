@@ -73,7 +73,7 @@ flatcar_vms = {
          "disabled" = false
          "config_file" = "configs/butane/traefik-config.bu.tftpl"
          "start_on_boot" = true
-         "node" = "pve2"
+         "node" = "pve3"
          "vcpus" = 2
          "memory" = 2048
          "disk_size" = 32
@@ -87,7 +87,7 @@ flatcar_vms = {
      }
      "fc-monitoring" = {
          "disabled" = false
-         "config_file" = "configs/butane/zabbix-config.bu.tftpl"
+         "config_file" = "configs/butane/monitoring-config.bu.tftpl"
          "start_on_boot" = true
          "node" = "pve2"
          "vcpus" = 2

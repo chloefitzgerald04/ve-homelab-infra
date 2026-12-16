@@ -37,11 +37,11 @@ storage:
           LOCKSMITHD_REBOOT_WINDOW_START=06:00
           LOCKSMITHD_REBOOT_WINDOW_LENGTH=1h          
       mode: 0420
-    - path: /home/core/zabbix/.env
+    - path: /home/core/monitoring/.env
       overwrite: true
       contents:
         inline: |
-          ${indent(10, zabbix_env)}
+          ${indent(10, monitoring_env)}
 
 
 
@@ -59,7 +59,7 @@ systemd:
 
         [Service]
         Type=oneshot
-        ExecStart=/bin/bash -c "git clone https://${homelabv2_secret}@github.com/chloefitzgerald04/homelabv2.git /home/core/temp && rsync -a /home/core/temp/services/zabbix/ /home/core/zabbix/ && rm -rf /home/core/temp"
+        ExecStart=/bin/bash -c "git clone https://${homelabv2_secret}@github.com/chloefitzgerald04/homelabv2.git /home/core/temp && rsync -a /home/core/temp/services/zabbix/ /home/core/monitoring/ && rm -rf /home/core/temp"
         RemainAfterExit=yes
         [Install]
         WantedBy=multi-user.target
@@ -72,10 +72,10 @@ systemd:
         After=first-boot.service
         Requires=first-boot.service
         [Service]
-        ExecStartPre=/bin/sh -c 'mkdir -p /home/core/zabbix/zabbix-web /home/core/zabbix/zabbix-server /home/core/zabbix/zabbix-db /home/core/zabbix/grafana /home/core/zabbix/influx /home/core/zabbix/syncthing/config'
-        ExecStartPre=/bin/sh -c 'chown -R 500:500 /home/core/zabbix'
-        ExecStart=/opt/bin/docker-compose -f /home/core/zabbix/docker-compose.yaml up
-        ExecStop=/opt/bin/docker-compose -f /home/core/zabbix/docker-compose.yaml down
+        ExecStartPre=/bin/sh -c 'mkdir -p /home/core/monitoring/zabbix-web /home/core/monitoring/zabbix-server /home/core/monitoring/zabbix-db /home/core/monitoring/grafana /home/core/monitoring/influx /home/core/monitoring/syncthing/config'
+        ExecStartPre=/bin/sh -c 'chown -R 500:500 /home/core/monitoring'
+        ExecStart=/opt/bin/docker-compose -f /home/core/monitoring/docker-compose.yaml up
+        ExecStop=/opt/bin/docker-compose -f /home/core/monitoring/docker-compose.yaml down
         Restart=always
         RestartSec=5
         [Install]

@@ -98,17 +98,20 @@ resource "proxmox_vm_qemu" "flatcar_vm" {
     rate      = try(each.value.network.rate, each.value.network.rate, null)
     link_down = try(each.value.network.link_down, each.value.network.link_down, null)
   }
-
-  dynamic "pci" {
-    for_each = try(each.value.pci_passthrough, false) == true ? [1] : []
-    content {
-      id = 0
-      #raw_id = "0000:00:02.0"
-      mapping_id = "quicksync"
-      mdev = "i915-GVTg_V5_4"
-      pcie = false
-    }
+  lifecycle {
+    ignore_changes = [pci, pcis]
   }
+
+  # dynamic "pci" {
+  #   for_each = try(each.value.pci_passthrough, false) == true ? [1] : []
+  #   content {
+  #     id = 0
+  #     #raw_id = "0000:00:02.0"
+  #     mapping_id = "quicksync"
+  #     mdev = "i915-GVTg_V5_4"
+  #     pcie = false
+  #   }
+  # }
 }
 
 
@@ -122,7 +125,7 @@ data "ct_config" "ignition_json" {
     "share_password" = var.share_password,
     "homelabv2_secret"     = var.homelabv2_secret,
     "traefik_env"      = var.traefik_env,
-    "zabbix_env"       = var.zabbix_env
+    "monitoring_env"       = var.monitoring_env
   })
   strict       = false
   pretty_print = true

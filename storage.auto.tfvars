@@ -21,12 +21,5 @@ default_cifs = {
 }
 
 custom_cifs = {
-  ve-nas-01-pbs = {
-    "server"              = "10.0.10.210"
-    "username"            = "pve"
-    "share"               = "backups"
-    "content_types"       = ["backup"]
-    "subdirectory"        = "/pbs"
 
-  }
 }

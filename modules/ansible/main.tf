@@ -34,3 +34,6 @@ resource "local_file" "inventory-json" {
   content  = data.ansible_inventory.inv.json
   filename = "configs/ansible/inventory.json"
 }
+
+## Does not run the playbook, just generates the inventory file for use with ansible-playbook command.
+
