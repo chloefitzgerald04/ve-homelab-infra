@@ -7,11 +7,6 @@ terraform {
   }
 }
 
-locals {
-  pbs_fingerprint = trimspace(file("configs/ansible/terraform/pbs_fingerprint.txt"))
-  pbs_token       = trimspace(file("configs/ansible/terraform/pbs_token.txt"))
-  pbs_tokenid     = trimspace(file("configs/ansible/terraform/pbs_tokenid.txt"))
-}
 
 
 
@@ -21,9 +16,9 @@ resource "proxmox_storage_pbs" "pbs-01" {
   server    = var.pbs_ip
   datastore = var.datastore
 
-  username    = local.pbs_tokenid
-  password    = local.pbs_token
-  fingerprint = local.pbs_fingerprint
+  username    = var.pbs_tokenid
+  password    = var.pbs_token
+  fingerprint = var.pbs_fingerprint
 
   content = ["backup"]
 

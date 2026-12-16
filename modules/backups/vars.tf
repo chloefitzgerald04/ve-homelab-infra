@@ -1,6 +1,19 @@
 variable "pbs_ip" {
 
 }
+
+variable "pbs_fingerprint" {
+  sensitive   = true
+  default     = ""
+}
+variable "pbs_tokenid" {
+  sensitive   = true
+  default     = ""
+}
+variable "pbs_token" {
+  sensitive   = true
+  default     = ""
+}
 variable "iso_vms" {
   description = "Map of VMs from proxmox_virtual_environment_vm (bpg)"
   type = map(object({
