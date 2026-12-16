@@ -11,11 +11,11 @@ terraform {
   required_providers {
     telmate = {
       source = "telmate/proxmox"
-      version = "3.0.2-rc07"
+      version = "3.0.2-rc10"
     }
     bpg = {
       source = "bpg/proxmox"
-      version = "0.104.0"
+      version = "0.126.0"
     }
   }
 }

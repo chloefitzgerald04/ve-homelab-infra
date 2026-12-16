@@ -2,7 +2,7 @@ terraform {
   required_providers {
     telmate = {
       source  = "telmate/proxmox"
-      version = "3.0.2-rc07"
+      version = "3.0.2-rc10"
     }
     ct = {
       source  = "poseidon/ct"
@@ -99,7 +99,7 @@ resource "proxmox_vm_qemu" "flatcar_vm" {
     link_down = try(each.value.network.link_down, each.value.network.link_down, null)
   }
   lifecycle {
-    ignore_changes = [pci, pcis]
+    ignore_changes = [pci, pcis, ]
   }
 
   # dynamic "pci" {
