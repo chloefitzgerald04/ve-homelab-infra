@@ -61,6 +61,7 @@ module "proxmox_vm_flatcar" {
   homelabv2_secret = var.homelabv2_secret
   share_password   = var.share_password
   template_id      = module.proxmox_template.out_template_id
+  immich_password = var.immich_password
 }
 # module "high-availability" {
 #   depends_on  = [module.proxmox_vm_flatcar, module.proxmox_vm]
@@ -87,4 +88,7 @@ module "backups" {
       target_node = v.target_node
     }
   }
+  pbs_fingerprint = var.pbs_fingerprint
+  pbs_token       = var.pbs_token
+  pbs_tokenid     = var.pbs_tokenid
 }

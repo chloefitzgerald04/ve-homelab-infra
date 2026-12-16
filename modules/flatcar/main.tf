@@ -126,6 +126,7 @@ data "ct_config" "ignition_json" {
     "homelabv2_secret"     = var.homelabv2_secret,
     "traefik_env"      = var.traefik_env,
     "monitoring_env"       = var.monitoring_env
+    "immich_password"       = var.immich_password
   })
   strict       = false
   pretty_print = true

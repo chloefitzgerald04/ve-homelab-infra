@@ -91,3 +91,19 @@ variable "share_password" {
   sensitive   = true
   default     = ""
 }
+variable "immich_password"{
+  sensitive   = true
+  default     = ""
+}
+variable "pbs_tokenid" {
+  sensitive   = true
+  default     = ""
+}
+variable "pbs_token" {
+  sensitive   = true
+  default     = ""
+}   
+variable "pbs_fingerprint" {
+  sensitive   = true
+  default     = ""
+}
