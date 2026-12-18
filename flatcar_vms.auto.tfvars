@@ -29,6 +29,7 @@ default_flatcar = {
          "disk_size"                                            = 32
          "disk_datastore"                                       = "Ceph"   
          "hastate"                                              = "started"
+         "power_state"                                          = "running"
          "pci_passthrough"                                      = false 
 }
 
