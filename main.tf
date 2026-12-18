@@ -67,12 +67,7 @@ module "proxmox_vm_flatcar" {
   template_id      = module.proxmox_template.out_template_id
   immich_password = var.immich_password
 }
-# module "high-availability" {
-#   depends_on  = [module.proxmox_vm_flatcar, module.proxmox_vm]
-#   source      = "./modules/high-availability"
-#   flatcar_vms = module.proxmox_vm_flatcar.flatcar_vms
-#   iso_vms     = module.proxmox_vm.iso_vms
-# }
+
 
 module "backups" {
   source           = "./modules/backups"
