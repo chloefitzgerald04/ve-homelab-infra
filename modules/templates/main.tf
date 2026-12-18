@@ -18,7 +18,8 @@ resource "proxmox_virtual_environment_vm" "custom_templates" {
     name                      = each.value.name
     description               = try(each.value.description, var.default_templates.description, null)
     node_name                 = try(each.value.node, var.default_templates.node, null)
-    
+    started                    = false
+
     reboot_after_update       = try(each.value.rebootafterupdate, var.default_templates.rebootafterupdate, null)
     stop_on_destroy           = try(var.default_templates.stopondestroy, null)
     bios                      = try(each.value.bios, var.default_templates.bios, null)

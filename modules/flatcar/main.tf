@@ -47,7 +47,8 @@ resource "proxmox_vm_qemu" "flatcar_vm" {
   target_node                   = try(each.value.node, var.default_flatcar.node, null)
   #description                   = "data:application/vnd.coreos.ignition+json;charset=UTF-8;base64,${base64encode(data.ct_config.ignition_json[each.key].rendered)}"
   hastate                       = try(each.value.hastate, var.default_flatcar.hastate, null)
-  
+  power_state                   = try(each.value.power_state, var.default_flatcar.power_state, null)
+
   agent                         = 1
   define_connection_info        = false 
   bios                          = "seabios" 
@@ -99,7 +100,7 @@ resource "proxmox_vm_qemu" "flatcar_vm" {
     link_down = try(each.value.network.link_down, each.value.network.link_down, null)
   }
   lifecycle {
-    ignore_changes = [pci, pcis, ]
+    ignore_changes = [pci, pcis]
   }
 
   # dynamic "pci" {
