@@ -20,6 +20,10 @@ terraform {
   }
 }
 
+module "proxmox_existing" {
+  source           = "./modules/existing"
+}
+
 module "proxmox_storage" {
   source           = "./modules/storage"
   default_cifs     = var.default_cifs
@@ -78,17 +82,20 @@ module "backups" {
     for k, v in module.proxmox_vm.iso_vms : k => {
       vm_id     = v.vm_id
       node_name = v.node_name
+      vm_name   = v.name
     }
-    if k != "VE-PBS-01"  # exclude PBS itself from backup jobs
   }
 
   flatcar_vms = {
     for k, v in module.proxmox_vm_flatcar.flatcar_vms : k => {
       vmid        = v.vmid
       target_node = v.target_node
+      vm_name     = keys(module.proxmox_vm_flatcar.flatcar_vms)
     }
   }
   pbs_fingerprint = var.pbs_fingerprint
   pbs_token       = var.pbs_token
   pbs_tokenid     = var.pbs_tokenid
+  existing_vms    = module.proxmox_existing.out_existing_vms
 }
+
