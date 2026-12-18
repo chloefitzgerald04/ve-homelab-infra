@@ -14,6 +14,10 @@ variable "pbs_token" {
   sensitive   = true
   default     = ""
 }
+
+variable "existing_vms"{
+  type = map(string)
+}
 variable "iso_vms" {
   description = "Map of VMs from proxmox_virtual_environment_vm (bpg)"
   type = map(object({
