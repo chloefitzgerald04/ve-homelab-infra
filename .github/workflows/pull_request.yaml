@@ -2,6 +2,8 @@ name: Pull request- plan
 
 on:
   pull_request:
+    paths-ignore:
+        - '**.md'
 env:
   TF_LOG: INFO
   TF_INPUT: false
