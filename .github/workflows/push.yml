@@ -5,7 +5,8 @@ on:
     branches:
       - 'main'
     paths-ignore:
-        - '**.md'
+      - '**.md'
+      - '.github/**'
 env:
   TF_LOG: INFO
   TF_INPUT: false
@@ -101,64 +102,46 @@ jobs:
         - name: Terraform Apply
           id: apply
           continue-on-error: true
-          if: steps.plan.outcome == 'success'
-          env:
-            TF_VAR_token_id: ${{ secrets.TF_VAR_TOKEN_ID }}
-            TF_VAR_token_secret: ${{ secrets.TF_VAR_TOKEN_SECRET }}
-            TF_VAR_traefik_env: ${{ secrets.TF_VAR_TRAEFIK_ENV }}
-            TF_VAR_homelabv2_secret: ${{ secrets.TF_VAR_HOMELABV2_SECRET }}    
-            TF_VAR_share_password: ${{ secrets.TF_VAR_share_password }}
-            TF_VAR_cifs_password: ${{ secrets.TF_VAR_cifs_password }}
-            TF_VAR_immich_password: ${{ secrets.TF_VAR_immich_password }}
-            TF_VAR_pbs_fingerprint: ${{ secrets.TF_VAR_PBS_FINGERPRINT }}
-            TF_VAR_pbs_token: ${{ secrets.TF_VAR_PBS_TOKEN }}
-            TF_VAR_pbs_tokenid: ${{ secrets.TF_VAR_PBS_TOKENID }}       
+          if: steps.plan.outcome == 'success'    
           run: terraform apply -auto-approve -input=false -no-color tfplan
 
 
 
-        - name: Post Plan and Apply to GitHub PR
-          if: steps.plan.outcome == 'success' && steps.apply.outcome == 'success'
-          uses: mshick/add-pr-comment@v1
+        - name: Comment on the merged PR
+          if: ${{ !cancelled() && steps.plan.outcome != 'skipped' }}
+          uses: actions/github-script@v8
+          env:
+            PLAN: ${{ steps.plan.outcome }}
+            APPLY: ${{ steps.apply.outcome }}
           with:
-            repo-token: ${{ secrets.GITHUB_TOKEN }}
-            repo-token-user-login: 'github-actions[bot]'
-            message: |
-              Applying **Infra**:
-              <details><summary>Show Apply</summary>
-              
-              ```
-              ${{ steps.apply.outputs.stdout }}
-              ```
-              
-              </details>
-        - name: Post Plan Failure
-          if: steps.plan.outcome == 'failure'
-          uses: mshick/add-pr-comment@v1
-          with:
-            repo-token: ${{ secrets.GITHUB_TOKEN }}
-            repo-token-user-login: 'github-actions[bot]'
-            message: |
-              Plan failed for **Infra**:
-              <details><summary>Show Plan Fail</summary>
-              
-              ```
-              ${{ steps.plan.outputs.stderr }}
-              ```
-              
-              </details>
-        - name: Post Apply Failure
-          if: steps.apply.outcome == 'failure'
-          uses: mshick/add-pr-comment@v1
-          with:
-            repo-token: ${{ secrets.GITHUB_TOKEN }}
-            repo-token-user-login: 'github-actions[bot]'
-            message: |
-              Apply failed for **Infra**:
-              <details><summary>Show Apply Fail</summary>
-              
-              ```
-              ${{ steps.apply.outputs.stderr }}
-              ```
-              
-              </details>
+            script: |
+              const fs = require('fs');
+              const { data: prs } =
+                await github.rest.repos.listPullRequestsAssociatedWithCommit({
+                  ...context.repo,
+                  commit_sha: context.sha
+                });
+              if (!prs.length) return;
+
+              const file = process.env.APPLY === 'skipped' ? 'plan.txt' : 'apply.txt';
+              const log = fs.readFileSync(file, 'utf8').slice(-60000);
+              const fence = '`'.repeat(3);
+              await github.rest.issues.createComment({
+                ...context.repo,
+                issue_number: prs[0].number,
+                body: [
+                  `#### Plan: \`${process.env.PLAN}\`, Apply: \`${process.env.APPLY}\``,
+                  '<details><summary>Show output</summary>',
+                  '',
+                  fence,
+                  log,
+                  fence,
+                  '',
+                  '</details>'
+                ].join('\n')
+              });
+
+
+        - name: Disconnect WireGuard
+          if: always()
+          run: sudo wg-quick down wg || true
