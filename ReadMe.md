@@ -54,7 +54,7 @@ flowchart TD
     E -- Yes --> F[GHA: Terraform apply]
 ```
 
-Both workflows connect to the homelab over WireGuard and keep Terraform state in BlackBlaze B2. Pushing directly to `main` also triggers an apply.
+Both workflows use a cloud hosted runner and connect to the homelab over a WireGuard tunnel. State is stored in Backblaze B2 encrypted bucket. Pushing directly to `main` also triggers an apply.
 
 Two proxmox providers are used in this project, [Telmate](https://registry.terraform.io/providers/Telmate/proxmox/latest/docs) and [BPG](https://registry.terraform.io/providers/bpg/proxmox/latest/docs). Ideally BPG would be the sole provider for simplicity but it does not easily work with Flatcar deployment.
 
